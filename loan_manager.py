@@ -22,7 +22,7 @@ class LoanManager:
                     results.append(item)
         return results
     def borrow_equipment(self, borrower_id, equipment_id, checkout_day, due_day):
-        if not isinstance(checkout_day, int) or not isinstance(due_day, int):
+        if type(checkout_day) is not int or type(due_day) is not int:
             print("Days must be integers")
             return False
         if checkout_day < 0 or due_day < checkout_day:
